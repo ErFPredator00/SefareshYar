@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>سفارش‌ها — سفارش‌یار</title>
+    <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: { extend: {
+                fontFamily: { vazir: ['Vazirmatn', 'sans-serif'] },
+                colors: { primary: '#8B5CF6', secondary: '#EC4899', accent: '#06B6D4' },
+                animation: { 'glow': 'glow 3s ease-in-out infinite', 'fade-up': 'fadeUp 0.8s ease-out' },
+                keyframes: {
+                    glow: { '0%,100%': { opacity: '0.4' }, '50%': { opacity: '0.8' } },
+                    fadeUp: { '0%': { opacity: '0', transform: 'translateY(20px)' }, '100%': { opacity: '1', transform: 'translateY(0)' } },
+                }
+            }}
+        }
+    </script>
+    <style>
+        body { background: #050510; overflow-x: hidden; }
+        .grid-bg {
+            background-image: linear-gradient(rgba(139,92,246,0.05) 1px, transparent 1px),
+                              linear-gradient(90deg, rgba(139,92,246,0.05) 1px, transparent 1px);
+            background-size: 60px 60px;
+        }
+        .glass { background: rgba(255,255,255,0.03); backdrop-filter: blur(20px); border: 1px solid rgba(255,255,255,0.08); }
+        .status-new { background: rgba(139,92,246,0.2); color: #a78bfa; }
+        .status-preparing { background: rgba(251,191,36,0.2); color: #fbbf24; }
+        .status-shipped { background: rgba(6,182,212,0.2); color: #22d3ee; }
+        .status-delivered { background: rgba(34,197,94,0.2); color: #4ade80; }
+        .status-canceled { background: rgba(239,68,68,0.2); color: #f87171; }
+    </style>
+</head>
+<body class="font-vazir text-white grid-bg min-h-screen">
+
+    <!-- Blobها -->
+    <div class="fixed top-0 right-0 w-[600px] h-[600px] bg-primary/20 rounded-full blur-[120px] animate-glow pointer-events-none"></div>
+    <div class="fixed bottom-0 left-0 w-[500px] h-[500px] bg-secondary/20 rounded-full blur-[120px] animate-glow pointer-events-none" style="animation-delay:1.5s;"></div>
+
+    <!-- Navbar -->
+    <nav class="fixed top-0 w-full z-50">
+        <div class="max-w-7xl mx-auto px-6 py-4">
+            <div class="glass rounded-2xl px-6 py-3 flex items-center justify-between relative">
+                <a href="../dashboard/index.html" class="text-2xl font-bold bg-gradient-to-l from-primary via-secondary to-accent bg-clip-text text-transparent">سفارش‌یار</a>
+                <div class="hidden md:flex gap-2 items-center absolute left-1/2 -translate-x-1/2">
+                    <a href="../dashboard/index.html" class="px-4 py-2 text-slate-300 hover:text-white transition">داشبورد</a>
+                    <a href="../customers/index.html" class="px-4 py-2 text-slate-300 hover:text-white transition">مشتری‌ها</a>
+                    <a href="../orders/index.html" class="px-4 py-2 text-white transition">سفارش‌ها</a>
+                </div>
+                <div class="flex gap-2 md:gap-3 items-center">
+                    <a href="../profile/index.html" class="w-10 h-10 bg-gradient-to-br from-primary to-secondary rounded-full flex items-center justify-center text-sm font-bold" id="avatar">S</a>
+                    <button id="logout-btn" class="px-4 py-2 text-slate-300 hover:text-red-400 transition text-sm">خروج</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- محتوا -->
+    <main class="pt-32 pb-20 px-6">
+        <div class="max-w-7xl mx-auto">
+
+            <!-- هدر -->
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8 animate-fade-up">
+                <div>
+                    <h1 class="text-4xl font-black mb-2">سفارش‌ها</h1>
+                    <p class="text-slate-400">مدیریت سفارش‌های فروشگاه</p>
+                </div>
+                <button onclick="openAddModal()" class="px-6 py-3 bg-gradient-to-l from-primary to-secondary text-white rounded-xl font-bold hover:shadow-[0_0_30px_rgba(139,92,246,0.5)] transition-all duration-300">
+                    + سفارش جدید
+                </button>
+            </div>
+
+            <!-- فیلترها -->
+            <div class="flex gap-2 mb-6 overflow-x-auto pb-2 animate-fade-up" style="animation-delay:0.1s;">
+                <button onclick="filterOrders('all')" class="filter-btn px-4 py-2 rounded-xl font-bold whitespace-nowrap bg-primary text-white transition" data-filter="all">همه</button>
+                <button onclick="filterOrders('new')" class="filter-btn px-4 py-2 rounded-xl font-bold whitespace-nowrap glass text-slate-300 hover:text-white transition" data-filter="new">جدید</button>
+                <button onclick="filterOrders('preparing')" class="filter-btn px-4 py-2 rounded-xl font-bold whitespace-nowrap glass text-slate-300 hover:text-white transition" data-filter="preparing">در حال آماده‌سازی</button>
+                <button onclick="filterOrders('shipped')" class="filter-btn px-4 py-2 rounded-xl font-bold whitespace-nowrap glass text-slate-300 hover:text-white transition" data-filter="shipped">ارسال شده</button>
+                <button onclick="filterOrders('delivered')" class="filter-btn px-4 py-2 rounded-xl font-bold whitespace-nowrap glass text-slate-300 hover:text-white transition" data-filter="delivered">تحویل شده</button>
+                <button onclick="filterOrders('canceled')" class="filter-btn px-4 py-2 rounded-xl font-bold whitespace-nowrap glass text-slate-300 hover:text-white transition" data-filter="canceled">لغو شده</button>
+            </div>
+
+            <!-- لیست سفارش‌ها -->
+            <div id="orders-list" class="space-y-4 animate-fade-up" style="animation-delay:0.2s;">
+                <!-- JS پر می‌کنه -->
+            </div>
+
+            <!-- حالت خالی -->
+            <div id="empty-state" class="hidden text-center py-20">
+                <div class="text-6xl mb-4">📦</div>
+                <h3 class="text-2xl font-bold mb-2">هنوز سفارشی نداری</h3>
+                <p class="text-slate-400 mb-6">اولین سفارش رو ثبت کن</p>
+                <button onclick="openAddModal()" class="px-6 py-3 bg-gradient-to-l from-primary to-secondary text-white rounded-xl font-bold hover:shadow-[0_0_30px_rgba(139,92,246,0.5)] transition-all">
+                    + سفارش جدید
+                </button>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Modal ثبت سفارش -->
+    <div id="order-modal" class="hidden fixed inset-0 bg-black/70 backdrop-blur-sm z-50 flex items-center justify-center p-6 overflow-y-auto">
+        <div class="glass rounded-3xl p-8 w-full max-w-2xl my-8">
+            <h2 class="text-2xl font-bold mb-6">سفارش جدید</h2>
+            <form id="order-form" class="space-y-4">
+                
+                <div>
+                    <label class="block text-sm text-slate-400 mb-2">مشتری</label>
+                    <select id="order-customer" required
+                        class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white focus:border-primary focus:outline-none transition">
+                        <option value="">انتخاب مشتری...</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label class="block text-sm text-slate-400 mb-2">یادداشت <span class="text-slate-600">(اختیاری)</span></label>
+                    <textarea id="order-note" rows="2"
+                        class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white placeholder-slate-500 focus:border-primary focus:outline-none transition resize-none"
+                        placeholder="مثلاً پس‌کرایه"></textarea>
+                </div>
+
+                <!-- آیتم‌ها -->
+                <div>
+                    <div class="flex items-center justify-between mb-2">
+                        <label class="text-sm text-slate-400">آیتم‌ها</label>
+                        <button type="button" onclick="addItem()" class="text-sm text-primary hover:text-secondary transition">
+                            + افزودن آیتم
+                        </button>
+                    </div>
+                    <div id="items-container" class="space-y-3">
+                        <!-- JS پر می‌کنه -->
+                    </div>
+                </div>
+
+                <div class="flex gap-3 pt-2">
+                    <button type="submit" class="flex-1 bg-gradient-to-l from-primary to-secondary text-white py-3 rounded-xl font-bold hover:shadow-[0_0_30px_rgba(139,92,246,0.5)] transition-all">
+                        ثبت سفارش
+                    </button>
+                    <button type="button" onclick="closeModal()" class="px-6 py-3 bg-white/5 text-slate-300 rounded-xl hover:bg-white/10 transition">
+                        لغو
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="../shared/auth.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

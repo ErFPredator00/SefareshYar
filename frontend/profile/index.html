@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>پروفایل — سفارش‌یار</title>
+    <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: { extend: {
+                fontFamily: { vazir: ['Vazirmatn', 'sans-serif'] },
+                colors: { primary: '#8B5CF6', secondary: '#EC4899', accent: '#06B6D4' },
+                animation: { 'glow': 'glow 3s ease-in-out infinite', 'fade-up': 'fadeUp 0.8s ease-out' },
+                keyframes: {
+                    glow: { '0%,100%': { opacity: '0.4' }, '50%': { opacity: '0.8' } },
+                    fadeUp: { '0%': { opacity: '0', transform: 'translateY(20px)' }, '100%': { opacity: '1', transform: 'translateY(0)' } },
+                }
+            }}
+        }
+    </script>
+    <style>
+        body { background: #050510; overflow-x: hidden; }
+        .grid-bg {
+            background-image: linear-gradient(rgba(139,92,246,0.05) 1px, transparent 1px),
+                              linear-gradient(90deg, rgba(139,92,246,0.05) 1px, transparent 1px);
+            background-size: 60px 60px;
+        }
+        .glass { background: rgba(255,255,255,0.03); backdrop-filter: blur(20px); border: 1px solid rgba(255,255,255,0.08); }
+    </style>
+</head>
+<body class="font-vazir text-white grid-bg min-h-screen">
+
+    <!-- Blobها -->
+    <div class="fixed top-0 right-0 w-[600px] h-[600px] bg-primary/20 rounded-full blur-[120px] animate-glow pointer-events-none"></div>
+    <div class="fixed bottom-0 left-0 w-[500px] h-[500px] bg-secondary/20 rounded-full blur-[120px] animate-glow pointer-events-none" style="animation-delay:1.5s;"></div>
+
+    <!-- Navbar پنل -->
+    <nav class="fixed top-0 w-full z-50">
+        <div class="max-w-7xl mx-auto px-6 py-4">
+            <div class="glass rounded-2xl px-6 py-3 flex items-center justify-between relative">
+                <a href="../dashboard/index.html" class="text-2xl font-bold bg-gradient-to-l from-primary via-secondary to-accent bg-clip-text text-transparent">سفارش‌یار</a>
+                <div class="hidden md:flex gap-2 items-center absolute left-1/2 -translate-x-1/2">
+                    <a href="../dashboard/index.html" class="px-4 py-2 text-slate-300 hover:text-white transition">داشبورد</a>
+                    <a href="../customers/index.html" class="px-4 py-2 text-slate-300 hover:text-white transition">مشتری‌ها</a>
+                    <a href="../orders/index.html" class="px-4 py-2 text-slate-300 hover:text-white transition">سفارش‌ها</a>
+                </div>
+                <div class="flex gap-2 md:gap-3 items-center">
+                    <a href="../profile/index.html" class="w-10 h-10 bg-gradient-to-br from-primary to-secondary rounded-full flex items-center justify-center text-sm font-bold" id="avatar">S</a>
+                    <button id="logout-btn" class="px-4 py-2 text-slate-300 hover:text-red-400 transition text-sm">خروج</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- محتوا -->
+    <main class="pt-32 pb-20 px-6">
+        <div class="max-w-3xl mx-auto">
+
+            <!-- هدر -->
+            <div class="mb-8 animate-fade-up">
+                <h1 class="text-4xl font-black mb-2">پروفایل</h1>
+                <p class="text-slate-400">اطلاعات حساب کاربری</p>
+            </div>
+
+            <!-- کارت پروفایل -->
+            <div class="glass rounded-3xl p-8 animate-fade-up" style="animation-delay:0.1s;">
+
+                <!-- آواتار بزرگ -->
+                <div class="flex flex-col items-center mb-8">
+                    <div class="w-24 h-24 bg-gradient-to-br from-primary to-secondary rounded-full flex items-center justify-center text-4xl font-black mb-4" id="avatar-large">
+                        S
+                    </div>
+                    <h2 class="text-2xl font-bold" id="profile-username">—</h2>
+                    <p class="text-slate-400 text-sm" id="profile-email">—</p>
+                </div>
+
+                <!-- اطلاعات -->
+                <div class="space-y-4">
+                    <div class="flex justify-between items-center py-3 border-b border-white/5">
+                        <span class="text-slate-400 text-sm">نام کاربری</span>
+                        <span class="font-bold" id="info-username">—</span>
+                    </div>
+                    <div class="flex justify-between items-center py-3 border-b border-white/5">
+                        <span class="text-slate-400 text-sm">ایمیل</span>
+                        <span class="font-bold" id="info-email">—</span>
+                    </div>
+                    <div class="flex justify-between items-center py-3 border-b border-white/5">
+                        <span class="text-slate-400 text-sm">تاریخ عضویت</span>
+                        <span class="font-bold" id="info-date">—</span>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </main>
+
+    <script src="../shared/auth.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
