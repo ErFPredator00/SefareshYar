@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>سفارش‌یار — مدیریت سفارش‌های اینستاگرام</title>
+    
+    <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { vazir: ['Vazirmatn', 'sans-serif'] },
+                    colors: {
+                        primary: '#8B5CF6',
+                        secondary: '#EC4899',
+                        accent: '#06B6D4',
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'glow': 'glow 3s ease-in-out infinite',
+                        'fade-up': 'fadeUp 0.8s ease-out',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-20px)' },
+                        },
+                        glow: {
+                            '0%, 100%': { opacity: '0.4' },
+                            '50%': { opacity: '0.8' },
+                        },
+                        fadeUp: {
+                            '0%': { opacity: '0', transform: 'translateY(30px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        },
+                    },
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        body {
+            background: #050510;
+            overflow-x: hidden;
+        }
+        .grid-bg {
+            background-image: 
+                linear-gradient(rgba(139, 92, 246, 0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(139, 92, 246, 0.05) 1px, transparent 1px);
+            background-size: 60px 60px;
+        }
+        .glow-text {
+            text-shadow: 0 0 40px rgba(139, 92, 246, 0.5);
+        }
+        .glass {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .gradient-border {
+            position: relative;
+            background: linear-gradient(#0A0A1F, #0A0A1F) padding-box,
+                        linear-gradient(135deg, #8B5CF6, #EC4899, #06B6D4) border-box;
+            border: 2px solid transparent;
+        }
+    </style>
+</head>
+<body class="font-vazir text-white grid-bg">
+
+    <!-- Blobهای نورانی پس‌زمینه -->
+    <div class="fixed top-0 right-0 w-[600px] h-[600px] bg-primary/20 rounded-full blur-[120px] animate-glow pointer-events-none"></div>
+    <div class="fixed bottom-0 left-0 w-[500px] h-[500px] bg-secondary/20 rounded-full blur-[120px] animate-glow pointer-events-none" style="animation-delay: 1.5s;"></div>
+    <div class="fixed top-1/2 left-1/2 w-[400px] h-[400px] bg-accent/10 rounded-full blur-[100px] animate-glow pointer-events-none" style="animation-delay: 3s;"></div>
+
+    <!-- ===== Navbar (وسط‌چین) ===== -->
+    <nav class="fixed top-0 w-full z-50">
+        <div class="max-w-7xl mx-auto px-6 py-4">
+            <div class="glass rounded-2xl px-6 py-3 flex items-center justify-between relative">
+                
+                <!-- لوگو (راست) -->
+                <a href="index.html" class="text-2xl font-bold bg-gradient-to-l from-primary via-secondary to-accent bg-clip-text text-transparent">
+                    سفارش‌یار
+                </a>
+                
+                <!-- لینک‌های وسط -->
+                <div class="hidden md:flex gap-2 items-center absolute left-1/2 -translate-x-1/2">
+                    <a href="../home/index.html" class="px-4 py-2 text-white transition">خانه</a>
+                    <a href="../about/index.html" class="px-4 py-2 text-slate-300 hover:text-white transition">درباره ما</a>
+                    <a href="../contact/index.html" class="px-4 py-2 text-slate-300 hover:text-white transition">تماس</a>
+                </div>
+                
+                <!-- دکمه‌ها (چپ) -->
+                <div class="flex gap-2 md:gap-3 items-center">
+                    <a href="../login/index.html" class="px-4 py-2 text-slate-300 hover:text-white transition">ورود</a>
+                    <a href="../signup/index.html" class="px-3 py-2 md:px-5 md:py-2 bg-gradient-to-l from-primary to-secondary text-white rounded-xl hover:shadow-[0_0_30px_rgba(139,92,246,0.5)] transition-all duration-300 text-sm md:text-base">
+                        ثبت‌نام
+                    </a>
+                </div>
+                
+            </div>
+        </div>
+    </nav>
+
+    <!-- ===== Hero ===== -->
+    <section class="relative pt-40 pb-24 px-6 min-h-screen flex items-center">
+        <div class="max-w-7xl mx-auto w-full">
+            <div class="text-center">
+                <div class="inline-flex items-center gap-2 px-4 py-2 glass rounded-full text-sm mb-8 animate-fade-up">
+                    <span class="w-2 h-2 bg-green-400 rounded-full animate-pulse"></span>
+                    <span class="text-slate-300">ساخته‌شده برای فروشنده‌های اینستاگرام</span>
+                </div>
+                
+                <h1 class="text-5xl md:text-7xl lg:text-8xl font-black leading-[1.1] mb-8 animate-fade-up" style="animation-delay: 0.1s;">
+                    سفارش‌هات رو
+                    <br>
+                    <span class="bg-gradient-to-l from-primary via-secondary to-accent bg-clip-text text-transparent glow-text">
+                        حرفه‌ای
+                    </span>
+                    مدیریت کن
+                </h1>
+                
+                <p class="text-xl md:text-2xl text-slate-400 max-w-3xl mx-auto mb-12 leading-relaxed animate-fade-up" style="animation-delay: 0.2s;">
+                    دیگه سفارش‌ها توی دایرکت گم نمی‌شن.
+                    <br class="hidden md:block">
+                    مشتری‌هات رو مدیریت کن، وضعیت سفارش‌ها رو دنبال کن، و رشد فروشت رو ببین.
+                </p>
+                
+                <div class="flex flex-col sm:flex-row gap-4 justify-center animate-fade-up" style="animation-delay: 0.3s;">
+                    <a href="../signup/index.html" class="group relative px-10 py-5 bg-gradient-to-l from-primary to-secondary text-white rounded-2xl text-lg font-bold overflow-hidden transition-all duration-300 hover:scale-105 hover:shadow-[0_0_50px_rgba(139,92,246,0.6)]">
+                        <span class="relative z-10">شروع کن — رایگان</span>
+                        <div class="absolute inset-0 bg-gradient-to-l from-secondary to-accent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                    </a>
+                    <a href="#features" class="px-10 py-5 glass text-white rounded-2xl text-lg font-bold hover:border-primary/50 transition-all duration-300">
+                        بیشتر بدون
+                    </a>
+                </div>
+
+                <div class="grid grid-cols-3 gap-2 md:gap-4 max-w-2xl mx-auto mt-20 animate-fade-up" style="animation-delay: 0.4s;">
+                    <div class="glass rounded-2xl p-4 md:p-6">
+                        <div class="text-2xl md:text-4xl font-black bg-gradient-to-l from-primary to-secondary bg-clip-text text-transparent">۱۰۰٪</div>
+                        <div class="text-xs md:text-sm text-slate-400 mt-1">رایگان</div>
+                    </div>
+                    <div class="glass rounded-2xl p-4 md:p-6">
+                        <div class="text-2xl md:text-4xl font-black bg-gradient-to-l from-secondary to-accent bg-clip-text text-transparent">∞</div>
+                        <div class="text-xs md:text-sm text-slate-400 mt-1">سفارش</div>
+                    </div>
+                    <div class="glass rounded-2xl p-4 md:p-6">
+                        <div class="text-2xl md:text-4xl font-black bg-gradient-to-l from-accent to-primary bg-clip-text text-transparent">۲۴/۷</div>
+                        <div class="text-xs md:text-sm text-slate-400 mt-1">در دسترس</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== Features ===== -->
+    <section id="features" class="relative py-32 px-6">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-20">
+                <h2 class="text-4xl md:text-6xl font-black mb-6">
+                    چرا
+                    <span class="bg-gradient-to-l from-primary to-secondary bg-clip-text text-transparent">سفارش‌یار</span>؟
+                </h2>
+                <p class="text-xl text-slate-400">همه‌چیز برای مدیریت راحت‌تر فروشگاهت</p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-6">
+                <div class="group relative glass rounded-3xl p-8 hover:bg-white/[0.06] transition-all duration-500 hover:-translate-y-2">
+                    <div class="absolute inset-0 bg-gradient-to-br from-primary/20 to-transparent rounded-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                    <div class="relative">
+                        <div class="w-16 h-16 bg-gradient-to-br from-primary to-secondary rounded-2xl flex items-center justify-center text-4xl mb-6 group-hover:scale-110 transition-transform duration-300">📦</div>
+                        <h3 class="text-2xl font-bold mb-3">مدیریت سفارش‌ها</h3>
+                        <p class="text-slate-400 leading-relaxed">همه‌ی سفارش‌ها یه جا. وضعیتشون رو دنبال کن، یادداشت بذار، هیچی گم نمی‌شه.</p>
+                    </div>
+                </div>
+                <div class="group relative glass rounded-3xl p-8 hover:bg-white/[0.06] transition-all duration-500 hover:-translate-y-2">
+                    <div class="absolute inset-0 bg-gradient-to-br from-secondary/20 to-transparent rounded-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                    <div class="relative">
+                        <div class="w-16 h-16 bg-gradient-to-br from-secondary to-accent rounded-2xl flex items-center justify-center text-4xl mb-6 group-hover:scale-110 transition-transform duration-300">👥</div>
+                        <h3 class="text-2xl font-bold mb-3">مدیریت مشتری‌ها</h3>
+                        <p class="text-slate-400 leading-relaxed">آیدی اینستاگرام و شماره‌ی مشتری‌هات رو ذخیره کن. سریع پیداشون کن.</p>
+                    </div>
+                </div>
+                <div class="group relative glass rounded-3xl p-8 hover:bg-white/[0.06] transition-all duration-500 hover:-translate-y-2">
+                    <div class="absolute inset-0 bg-gradient-to-br from-accent/20 to-transparent rounded-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                    <div class="relative">
+                        <div class="w-16 h-16 bg-gradient-to-br from-accent to-primary rounded-2xl flex items-center justify-center text-4xl mb-6 group-hover:scale-110 transition-transform duration-300">📊</div>
+                        <h3 class="text-2xl font-bold mb-3">آمار و گزارش</h3>
+                        <p class="text-slate-400 leading-relaxed">ببین چند تا سفارش داری، چقدر فروختی، و کدوم مشتری پرفروش‌تره.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== How it works ===== -->
+    <section class="relative py-32 px-6">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-20">
+                <h2 class="text-4xl md:text-6xl font-black mb-6">
+                    چطور
+                    <span class="bg-gradient-to-l from-accent to-primary bg-clip-text text-transparent">کار می‌کنه</span>؟
+                </h2>
+                <p class="text-xl text-slate-400">سه مرحله‌ی ساده</p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="relative text-center group">
+                    <div class="relative inline-flex items-center justify-center w-24 h-24 mb-8">
+                        <div class="absolute inset-0 bg-gradient-to-br from-primary to-secondary rounded-full blur-xl opacity-50 group-hover:opacity-100 transition-opacity"></div>
+                        <div class="relative w-20 h-20 bg-gradient-to-br from-primary to-secondary rounded-full flex items-center justify-center text-3xl font-black">۱</div>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-3">ثبت‌نام کن</h3>
+                    <p class="text-slate-400">با یه ایمیل و رمز، توی ۳۰ ثانیه حساب بساز.</p>
+                </div>
+                <div class="relative text-center group">
+                    <div class="relative inline-flex items-center justify-center w-24 h-24 mb-8">
+                        <div class="absolute inset-0 bg-gradient-to-br from-secondary to-accent rounded-full blur-xl opacity-50 group-hover:opacity-100 transition-opacity"></div>
+                        <div class="relative w-20 h-20 bg-gradient-to-br from-secondary to-accent rounded-full flex items-center justify-center text-3xl font-black">۲</div>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-3">مشتری اضافه کن</h3>
+                    <p class="text-slate-400">آیدی اینستاگرام مشتری‌هات رو ثبت کن.</p>
+                </div>
+                <div class="relative text-center group">
+                    <div class="relative inline-flex items-center justify-center w-24 h-24 mb-8">
+                        <div class="absolute inset-0 bg-gradient-to-br from-accent to-primary rounded-full blur-xl opacity-50 group-hover:opacity-100 transition-opacity"></div>
+                        <div class="relative w-20 h-20 bg-gradient-to-br from-accent to-primary rounded-full flex items-center justify-center text-3xl font-black">۳</div>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-3">سفارش بساز</h3>
+                    <p class="text-slate-400">محصول، سایز، رنگ، قیمت — همه‌چیز یه جا.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== CTA ===== -->
+    <section class="relative py-32 px-6">
+        <div class="max-w-5xl mx-auto">
+            <div class="gradient-border rounded-3xl p-8 md:p-16 text-center relative overflow-hidden">
+                <div class="absolute top-0 right-0 w-96 h-96 bg-primary/30 rounded-full blur-[100px]"></div>
+                <div class="absolute bottom-0 left-0 w-96 h-96 bg-secondary/30 rounded-full blur-[100px]"></div>
+                <div class="relative">
+                    <h2 class="text-4xl md:text-6xl font-black mb-6">
+                        آماده‌ای
+                        <span class="bg-gradient-to-l from-primary to-secondary bg-clip-text text-transparent">شروع کنی</span>؟
+                    </h2>
+                    <p class="text-xl text-slate-400 mb-10">همین الان ثبت‌نام کن. رایگانه.</p>
+                    <a href="../signup/index.html" class="inline-block px-12 py-5 bg-gradient-to-l from-primary to-secondary text-white rounded-2xl text-xl font-bold hover:scale-105 hover:shadow-[0_0_60px_rgba(139,92,246,0.7)] transition-all duration-300">
+                        شروع رایگان
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== Footer ===== -->
+    <footer class="relative border-t border-white/5 py-12 px-6">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid md:grid-cols-4 gap-8 mb-8">
+                <div>
+                    <p class="text-2xl font-black bg-gradient-to-l from-primary via-secondary to-accent bg-clip-text text-transparent mb-4">سفارش‌یار</p>
+                    <p class="text-slate-500 text-sm">ساخته‌شده با ❤️ برای فروشنده‌های اینستاگرام</p>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-3">لینک‌ها</h4>
+                    <ul class="space-y-2 text-sm text-slate-400">
+                        <li><a href="../home/index.html" class="hover:text-white transition">خانه</a></li>
+                        <li><a href="../about/index.html" class="hover:text-white transition">درباره ما</a></li>
+                        <li><a href="../contact/index.html" class="hover:text-white transition">تماس</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-3">حساب</h4>
+                    <ul class="space-y-2 text-sm text-slate-400">
+                        <li><a href="../login/index.html" class="hover:text-white transition">ورود</a></li>
+                        <li><a href="../signup/index.html" class="hover:text-white transition">ثبت‌نام</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-3">ارتباط</h4>
+                    <ul class="space-y-2 text-sm text-slate-400">
+                        <li>hello@sefareshyar.ir</li>
+                        <li>@sefareshyar</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-white/5 pt-6 text-center text-sm text-slate-600">
+                © ۱۴۰۴ سفارش‌یار — تمامی حقوق محفوظ است.
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
