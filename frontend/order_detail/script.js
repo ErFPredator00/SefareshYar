@@ -64,7 +64,7 @@ function renderOrder(order) {
         <!-- هدر -->
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
             <div>
-                <h1 class="text-4xl font-black mb-2">سفارش #${order.id}</h1>
+                <h1 class="text-4xl font-black mb-2">سفارش #${order.order_number}</h1>
                 <p class="text-slate-400">${new Date(order.created_at).toLocaleDateString('fa-IR', { year: 'numeric', month: 'long', day: 'numeric' })}</p>
             </div>
             <span class="px-5 py-3 rounded-xl font-bold status-${order.status}">

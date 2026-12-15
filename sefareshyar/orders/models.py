@@ -30,6 +30,8 @@ class Order(models.Model):
     )
     note = models.TextField(blank=True)
 
+    order_number = models.PositiveIntegerField(default=0) 
+    
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
 

@@ -70,7 +70,7 @@ function renderOrders() {
             <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
                 <div class="flex items-center gap-4">
                     <div class="w-14 h-14 bg-gradient-to-br from-primary to-secondary rounded-2xl flex items-center justify-center text-xl font-black">
-                        #${o.id}
+                        #${o.order_number}
                     </div>
                     <div>
                         <h3 class="text-xl font-bold">${o.customer_instagram}</h3>
@@ -117,7 +117,7 @@ function openAddModal() {
     document.getElementById('order-form').reset();
     document.getElementById('items-container').innerHTML = '';
     itemCounter = 0;
-    addItem(); // یک آیتم پیش‌فرض
+    addItem();
     document.getElementById('order-modal').classList.remove('hidden');
 }
 
@@ -166,7 +166,6 @@ document.getElementById('order-form').addEventListener('submit', async (e) => {
     const customerId = document.getElementById('order-customer').value;
     const note = document.getElementById('order-note').value;
     
-    // جمع‌آوری آیتم‌ها
     const itemElements = document.querySelectorAll('#items-container > div');
     const items = [];
     

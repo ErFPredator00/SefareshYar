@@ -29,6 +29,7 @@ class OrderSerializer(serializers.ModelSerializer):
         model = Order
         fields = [
             "id",
+            "order_number",
             "customer",
             "customer_instagram",
             "status",
@@ -38,11 +39,23 @@ class OrderSerializer(serializers.ModelSerializer):
             "created_at",
             "updated_at",
         ]
-        read_only_fields = ["id", "status", "created_at", "updated_at", "total_price"]
+        read_only_fields = [
+            "id",
+            "order_number",
+            "status",
+            "created_at",
+            "updated_at",
+            "total_price",
+        ]
 
     def create(self, validated_data):
         items_data = validated_data.pop("items")
-        order = Order.objects.create(**validated_data)
+
+        owner = validated_data["owner"]
+        last_order = Order.objects.filter(owner=owner).order_by("-order_number").first()
+        next_number = (last_order.order_number or 0) + 1 if last_order else 1
+
+        order = Order.objects.create(order_number=next_number, **validated_data)
         for item_data in items_data:
             OrderItem.objects.create(order=order, **item_data)
         return order
@@ -50,12 +63,10 @@ class OrderSerializer(serializers.ModelSerializer):
     def update(self, instance, validated_data):
         items_data = validated_data.pop("items", None)
 
-        # آپدیت فیلدهای خود سفارش
         instance.note = validated_data.get("note", instance.note)
         instance.customer = validated_data.get("customer", instance.customer)
         instance.save()
 
-        # اگه آیتم‌ها فرستاده شدن، همه رو جایگزین کن
         if items_data is not None:
             instance.items.all().delete()
             for item_data in items_data:

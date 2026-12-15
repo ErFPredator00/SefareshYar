@@ -34,6 +34,16 @@ class OrderViewSet(ModelViewSet):
     def perform_create(self, serializer):
         serializer.save(owner=self.request.user)
 
+    def perform_destroy(self, instance):
+        owner = instance.owner
+        instance.delete()
+
+        # شماره‌گذاری مجدد از ۱
+        orders = Order.objects.filter(owner=owner).order_by("created_at")
+        for index, order in enumerate(orders, start=1):
+            order.order_number = index
+            order.save(update_fields=["order_number"])
+
     @action(detail=True, methods=["post"])
     def change_status(self, request, pk=None):
         order = self.get_object()
