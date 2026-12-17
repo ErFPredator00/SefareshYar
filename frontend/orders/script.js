@@ -92,7 +92,7 @@ function renderOrders() {
 }
 
 function goToOrder(id) {
-    window.location.href = `../order-detail/index.html?id=${id}`;
+    window.location.href = `../order_detail/index.html?id=${id}`;
 }
 
 // ===== فیلتر =====
